@@ -47,7 +47,7 @@ a{color:inherit}
 .mi:nth-last-child(-n+3) .dd{left:auto;right:0}
 .dd.wide{min-width:940px;max-width:940px;column-count:2;column-gap:12px}.dd .grp{break-inside:avoid;padding-bottom:6px}.dd .dg{font-size:16px;font-weight:700;color:var(--muted);padding:10px 14px 4px;margin:0}
 .dd a{display:flex;gap:14px;align-items:baseline;padding:11px 14px;border-radius:14px;font-size:21px;line-height:1.25;text-decoration:none;color:var(--body)}
-.dd a b{font-weight:700;color:var(--muted);font-size:17px;min-width:28px}
+.dd a b{font-weight:700;color:var(--muted);font-size:17px;min-width:32px;font-variant-numeric:tabular-nums}
 .dd a:hover,.dd a:focus{background:var(--cream);color:var(--ink);outline:none}
 .dd a.cur{background:color-mix(in srgb,var(--c) 22%,transparent);color:var(--ink)}
 #tools{display:flex;align-items:center;gap:10px;margin-left:8px}
@@ -1133,7 +1133,7 @@ slides.forEach((s,i)=>{
 
 /* menu */
 const grpOf=X=>{const g=[];X.slides.forEach(i=>{const s=slides[i];if(s.dataset.g||!g.length)g.push({name:s.dataset.g||'',items:[]});g[g.length-1].items.push(i)});return g};
-$('#menu').innerHTML=secs.map((X,si)=>{let k=0;const G=grpOf(X);return `<div class="mi" data-s="${si}" style="--c:${X.c}"><button data-go="${X.slides[0]}"><span class="c"></span>${X.label}</button><div class="dd${X.slides.length>9?' wide':''}">${G.map(g=>`<div class="grp">${g.name?`<p class="dg">${g.name}</p>`:''}${g.items.map(i=>`<a href="#${slides[i].id}" data-go="${i}"><b>${String(++k).padStart(2,'0')}</b>${slides[i].dataset.m||''}</a>`).join('')}</div>`).join('')}</div></div>`}).join('');
+$('#menu').innerHTML=secs.map((X,si)=>{let k=0;const G=grpOf(X);return `<div class="mi" data-s="${si}" style="--c:${X.c}"><button data-go="${X.slides[0]}"><span class="c"></span>${X.label}</button><div class="dd${X.slides.length>9?' wide':''}">${G.map(g=>`<div class="grp">${g.name?`<p class="dg">${g.name}</p>`:''}${g.items.map(i=>`<a href="#${slides[i].id}" data-go="${i}"><b>${i+1}</b>${slides[i].dataset.m||''}</a>`).join('')}</div>`).join('')}</div></div>`}).join('');
 $$('[data-subs]').forEach(b=>{const X=secs.find(x=>x.id===b.dataset.subs);const G=grpOf(X).filter(g=>g.name);b.innerHTML=G.length?G.map(g=>`<button data-go="${g.items[0]}">${g.name}</button>`).join(''):X.slides.slice(1).map(i=>`<button data-go="${i}">${slides[i].dataset.m}</button>`).join('')});
 const rg=$('#roteiroGrid');
 if(rg){const bgs=['#F8E1CF','#E8EFAA','#E3ECCF','#F7D6CD','#FBDDC4','#D7E3DA','#FBEDB8'];
